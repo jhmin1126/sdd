@@ -1,0 +1,8 @@
+{
+    "name": "sdd",
+    "description": "Spec-Driven Development workflow plugin for Claude Code",
+    "author": {
+        "name": "deepnoid-dx",
+        "email": "jhmin@deepnoid.com"
+    }
+}
