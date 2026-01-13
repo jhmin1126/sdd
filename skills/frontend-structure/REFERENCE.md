@@ -81,3 +81,44 @@ import { UserCard } from '@/entities/user/ui/user-card'
 - Segments: lowercase (`ui`, `api`, `model`, `lib`)
 - Components: PascalCase
 - Files: kebab-case
+
+## Type Definitions
+
+| Type | Location |
+|------|----------|
+| Entity types | `entities/{entity}/model/types.ts` |
+| API response types | `entities/{entity}/api/types.ts` |
+| Feature-specific types | `features/{feature}/model/types.ts` |
+| Shared/global types | `shared/types/` |
+
+```typescript
+// src/entities/user/model/types.ts
+export interface User {
+  id: string
+  name: string
+  email: string
+}
+
+// Re-export in public API
+// src/entities/user/index.ts
+export type { User } from './model/types'
+```
+
+## Next.js + FSD Integration
+
+**Important distinction — two different `app/` folders:**
+
+| Folder | Purpose | Contains |
+|--------|---------|----------|
+| `/app/` (root) | Next.js App Router | Routing only, re-exports |
+| `/src/app/` | FSD app layer | Providers, global config |
+
+```
+├── app/                    # Next.js routing (DO NOT put business logic here)
+│   └── dashboard/
+│       └── page.tsx        # Only: export { DashboardPage as default } from '@/pages/dashboard'
+└── src/
+    └── app/                # FSD app layer (providers, layouts, global config)
+        ├── providers/
+        └── layouts/
+```

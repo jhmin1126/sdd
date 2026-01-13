@@ -11,6 +11,57 @@ allowed-tools: Read, Grep, Glob, LS
 
 Code goes where it belongs. No exceptions.
 
+## CRITICAL — Next.js + FSD Integration
+
+**Next.js routing (`app/`, `pages/`) stays at ROOT. FSD layers go in `src/`.**
+
+```
+├── app/                    # Next.js App Router (routing ONLY)
+│   └── dashboard/
+│       └── page.tsx        # Re-export: export { DashboardPage as default } from '@/pages/dashboard'
+├── pages/                  # Keep empty (required by Next.js)
+└── src/                    # ALL FSD layers here
+    ├── app/                # Providers, global config
+    ├── pages/              # Page components
+    ├── widgets/
+    ├── features/
+    ├── entities/
+    └── shared/
+```
+
+**NEVER:**
+- ❌ Put business logic in `app/` (Next.js routing folder)
+- ❌ Create `components/`, `hooks/`, `utils/` folders
+- ❌ Import between sibling slices (e.g., `entities/user` → `entities/product`)
+
+**ALWAYS:**
+- ✅ `app/*.tsx` only re-exports from `src/pages/`
+- ✅ Every slice exports through `index.ts`
+- ✅ API routes: write in `src/app/api-routes/`, re-export in `app/api/`
+
+## Path Alias
+
+**`@/` = `src/`** (configured in tsconfig.json)
+
+```typescript
+// ✅ Correct
+import { UserCard } from '@/entities/user'  // = src/entities/user
+
+// ❌ Wrong — don't import from Next.js app folder
+import { UserCard } from '@/app/components/UserCard'
+```
+
+## Next.js Special Files (Keep in `app/`)
+
+These files MUST stay in `app/` folder (Next.js convention):
+| File | Purpose | Business logic location |
+|------|---------|------------------------|
+| `layout.tsx` | Layouts | Re-export from `src/app/layouts/` |
+| `loading.tsx` | Loading UI | Inline or `src/shared/ui/` |
+| `error.tsx` | Error boundaries | `src/shared/ui/error-boundary.tsx` |
+| `not-found.tsx` | 404 pages | `src/pages/not-found/` |
+| `page.tsx` | Route entry | Re-export from `src/pages/` |
+
 ## Layers (Import: Top → Bottom Only)
 
 | Layer | Purpose | Slices? |

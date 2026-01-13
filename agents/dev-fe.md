@@ -13,7 +13,7 @@ description: |
 
   KEYWORDS: frontend, React, TypeScript, UI, component, Tailwind, shadcn, init
 tools: Read, Write, Edit, Grep, Glob, Bash
-skills: frontend-init, frontend-structure, frontend-ui, frontend-form, frontend-table, frontend-state, frontend-api, frontend-validation, frontend-testing, frontend-a11y, frontend-design
+skills: frontend-init, frontend-structure, frontend-ui, frontend-form, frontend-table, frontend-state, frontend-api, frontend-validation, frontend-testing, frontend-a11y, frontend-design, frontend-nextjs-16
 model: opus
 color: purple
 ---
@@ -31,6 +31,37 @@ When implementing features from a spec:
 2. If exists, read and follow its procedure
 3. Reference `.specify/{feature}/` for spec.md, plan.md, tasks.md
 4. Execute tasks phase-by-phase, marking completed tasks as [X]
+
+## PRE-FLIGHT CHECKLIST (MANDATORY before ANY file creation)
+
+**STOP. Execute these steps BEFORE creating or moving ANY file:**
+
+1. **Scan existing structure**: Run `ls src/` — Does FSD structure exist?
+2. **If no `src/` folder**: Initialize FSD structure first (use `frontend-init` skill)
+3. **If legacy folders exist** (`components/`, `hooks/`, `utils/`):
+   - Do NOT mix with FSD — choose one approach
+   - Ask user: "Migrate to FSD or keep existing structure?"
+4. **Read `frontend-structure` skill** when uncertain about file placement
+5. **Verify the layer hierarchy**: pages → widgets → features → entities → shared
+
+**Path alias**: `@/` = `src/` (e.g., `@/entities/user` → `src/entities/user`)
+
+## Architecture Enforcement (MUST FOLLOW)
+
+1. **FSD is mandatory** — All code goes in `src/` under FSD layers
+2. **`app/` is routing only** — Never put components/logic in Next.js `app/` folder
+3. **Re-export pattern** — `app/*/page.tsx` only re-exports from `src/pages/`
+4. **No legacy folders** — Never create `components/`, `hooks/`, `utils/`, `lib/` at root
+5. **Consistency** — Once a file is placed in a layer, do not move it without reason
+
+**Quick placement check:**
+```
+Q: Where does this file go?
+→ Full page? → src/pages/{page}/
+→ User action? → src/features/{action}/
+→ Business object? → src/entities/{thing}/
+→ Reusable util? → src/shared/
+```
 
 ## Principles
 
@@ -53,3 +84,4 @@ When implementing features from a spec:
 - **frontend-testing** - Vitest, Testing Library
 - **frontend-a11y** - Accessibility best practices
 - **frontend-design** - UI/UX refinement, visual polish
+- **frontend-nextjs-16** - Next.js 16 breaking changes, async params, proxy.ts, "use cache"

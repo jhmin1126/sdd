@@ -1,9 +1,9 @@
 ---
 name: sdd-router
 description: |
-  SDD workflow routing and proactive triggers.
-  Use to route requests to appropriate agents/commands and trigger automatic reviews.
-  Keywords: route, routing, delegate, 라우팅, 위임, proactive, automatic, 자동
+  SDD development guide - from project setup to feature implementation.
+  Guides you to the right tools for starting projects, building features, and code review in SDD workflow.
+  Keywords: sdd, guide, project, develop, feature, start, workflow, setup, implement, build
 ---
 
 # SDD Router
